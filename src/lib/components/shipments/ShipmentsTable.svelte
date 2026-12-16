@@ -70,7 +70,7 @@
 <svelte:document onscrollcapture={() => (openMenuId = null)} />
 
 {#if shipments.length === 0}
-  <div class="text-center py-12">
+  <div data-testid="shipments-empty-state" class="text-center py-12">
     <h2 class="mt-2 text-sm font-medium text-foreground">{t('table.noShipments')}</h2>
     <p class="mt-1 text-sm text-muted-foreground">{t('table.createFirstShipment')}</p>
     <div class="mt-6">
@@ -84,7 +84,7 @@
   </div>
 {:else}
   <div class="surface overflow-x-auto">
-    <table class="min-w-full divide-y divide-border">
+    <table data-testid="shipments-table" class="min-w-full divide-y divide-border">
       <caption class="sr-only">Your shipments</caption>
       <thead class="bg-ever-surface">
         <tr>
@@ -131,11 +131,12 @@
       </thead>
       <tbody class="bg-muted divide-y divide-border">
         {#each shipments as shipment (shipment.id)}
-          <tr class="hover:bg-ever-surface">
+          <tr data-testid="shipment-row" class="hover:bg-ever-surface">
             <td class="px-4 py-4 whitespace-nowrap text-sm font-medium" data-menu-root>
               <button
                 type="button"
                 onclick={(e) => toggleMenu(shipment.id, e)}
+                data-testid="shipment-row-actions-button"
                 aria-label="Actions for {label(shipment)}"
                 aria-haspopup="menu"
                 aria-expanded={openMenuId === shipment.id}
@@ -147,6 +148,7 @@
               {#if openMenuId === shipment.id}
                 <div
                   role="menu"
+                  data-testid="shipment-actions-menu"
                   aria-label="Actions for {label(shipment)}"
                   class="fixed z-50 w-48 surface shadow-glow py-1 overflow-hidden"
                   style="top: {menuPos.top}px; left: {menuPos.left}px;"
@@ -154,6 +156,7 @@
                   <a
                     role="menuitem"
                     href="/shipments/{shipment.id}"
+                    data-testid="shipment-action-view"
                     class="flex items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground hover:bg-primary/20 hover:text-primary transition-colors"
                   >
                     <Eye class="w-4 h-4" aria-hidden="true" />
@@ -164,6 +167,7 @@
                     <a
                       role="menuitem"
                       href="/?edit={shipment.id}"
+                      data-testid="shipment-action-edit"
                       class="flex items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground hover:bg-primary/20 hover:text-primary transition-colors"
                     >
                       <Pencil class="w-4 h-4" aria-hidden="true" />
@@ -176,6 +180,7 @@
                         openMenuId = null
                         onFinalize(shipment.id)
                       }}
+                      data-testid="shipment-action-finalize"
                       class="flex items-center gap-3 w-full text-left px-4 py-2.5 text-sm text-muted-foreground hover:bg-primary/20 hover:text-primary transition-colors"
                     >
                       <FileCheck class="w-4 h-4" aria-hidden="true" />
@@ -185,6 +190,7 @@
                     <a
                       role="menuitem"
                       href="/?repeat={shipment.id}"
+                      data-testid="shipment-action-repeat"
                       class="flex items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground hover:bg-primary/20 hover:text-primary transition-colors"
                     >
                       <Repeat class="w-4 h-4" aria-hidden="true" />
@@ -199,6 +205,7 @@
                       openMenuId = null
                       onDelete(shipment.id)
                     }}
+                    data-testid="shipment-action-delete"
                     class="flex items-center gap-3 w-full text-left px-4 py-2.5 text-sm text-destructive hover:bg-destructive/20 transition-colors"
                   >
                     <Trash2 class="w-4 h-4" aria-hidden="true" />
@@ -208,18 +215,18 @@
               {/if}
             </td>
 
-            <th scope="row" class="px-6 py-4 whitespace-nowrap text-sm font-medium text-foreground text-left">
+            <th scope="row" data-testid="shipment-row-tracking-number" class="px-6 py-4 whitespace-nowrap text-sm font-medium text-foreground text-left">
               {shipment.status === 'draft' ? '-' : shipment.trackingNumber}
             </th>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground">{shipment.from.name}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground">{shipment.to.name}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground" data-testid="shipment-row-sender">{shipment.from.name}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground" data-testid="shipment-row-receiver">{shipment.to.name}</td>
+            <td data-testid="shipment-row-destination" class="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
               {shipment.to.city}, {shipment.to.country}
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
+            <td data-testid="shipment-row-type" class="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground">
               {t(`shipmentTypes.${shipment.service.shipmentType}`)}
             </td>
-            <td class="px-6 py-4 whitespace-nowrap">
+            <td data-testid="shipment-row-status" class="px-6 py-4 whitespace-nowrap">
               {#if shipment.status === 'draft'}
                 <span
                   class="tag"

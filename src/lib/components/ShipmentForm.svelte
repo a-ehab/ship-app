@@ -54,6 +54,7 @@
 >
   {#if state.submitError}
     <div
+      data-testid="shipment-form-error-alert"
       role="alert"
       class="bg-destructive/20 border border-destructive text-destructive px-4 py-3 rounded mb-8"
     >
@@ -129,6 +130,7 @@
     <button
       type="button"
       onclick={() => state.submit(true)}
+      data-testid="save-draft-button"
       disabled={state.loading}
       class="btn"
     >
@@ -138,6 +140,7 @@
 
     <button
       type="submit"
+      data-testid="finalize-shipment-button"
       disabled={state.loading}
       class="btn btn-primary"
     >

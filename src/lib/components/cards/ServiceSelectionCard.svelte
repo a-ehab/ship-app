@@ -22,6 +22,7 @@
   getByRole('radio', { name: /Domestic Express/ }) and assert .toBeChecked().
 -->
 <fieldset
+  data-testid="service-card"
   class="surface p-6 {disabled || !serviceRules
     ? 'opacity-50'
     : ''}"
@@ -51,6 +52,7 @@
           <div class="flex items-start gap-3">
             <input
               type="radio"
+              data-testid="service-{service.id}-radio"
               name="serviceType"
               value={service.id}
               {checked}

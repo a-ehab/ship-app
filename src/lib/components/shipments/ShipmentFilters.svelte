@@ -20,6 +20,7 @@
       </label>
       <select
         id="status-filter"
+        data-testid="status-filter-select"
         value={statusFilter}
         onchange={(e) => onStatusChange(e.currentTarget.value)}
         class="field"
@@ -36,6 +37,7 @@
       </label>
       <select
         id="type-filter"
+        data-testid="type-filter-select"
         value={typeFilter}
         onchange={(e) => onTypeChange(e.currentTarget.value)}
         class="field"

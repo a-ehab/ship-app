@@ -75,11 +75,12 @@
 <div class="mb-8 flex items-center justify-between">
   <div>
     <p class="eyebrow">Dashboard</p>
-    <h1 class="text-3xl font-bold text-foreground">My <span class="grad">Shipments</span></h1>
+    <h1 data-testid="shipments-page-title" class="text-3xl font-bold text-foreground">My <span class="grad">Shipments</span></h1>
     <p class="mt-2 text-muted-foreground">View and manage all your shipments</p>
   </div>
   <a
     href="/"
+    data-testid="create-shipment-link"
     class="btn btn-primary text-sm"
   >
     + Create Shipment
@@ -89,6 +90,7 @@
 {#if showSuccess}
   <div
     role="status"
+    data-testid="shipments-success-message"
     class="mb-6 bg-premium/20 border border-premium text-premium px-4 py-3 rounded"
   >
     Shipment saved successfully!
@@ -98,6 +100,7 @@
 {#if errorMessage}
   <div
     role="alert"
+    data-testid="shipments-error-alert"
     class="mb-6 bg-destructive/20 border border-destructive text-destructive px-4 py-3 rounded"
   >
     {errorMessage}

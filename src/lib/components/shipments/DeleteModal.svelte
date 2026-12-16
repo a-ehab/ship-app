@@ -32,6 +32,7 @@
   <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
     <div
       role="alertdialog"
+      data-testid="delete-modal"
       aria-modal="true"
       aria-labelledby="delete-title"
       aria-describedby="delete-description"
@@ -56,6 +57,7 @@
           <button
             type="button"
             onclick={onCancel}
+            data-testid="delete-modal-cancel-button"
             class="btn text-sm"
           >
             Cancel
@@ -64,6 +66,7 @@
             type="button"
             bind:this={confirmButton}
             onclick={onConfirm}
+            data-testid="delete-modal-confirm-button"
             class="btn btn-danger text-sm"
           >
             Delete

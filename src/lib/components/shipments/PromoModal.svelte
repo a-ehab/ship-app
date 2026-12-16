@@ -23,6 +23,7 @@
   <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
     <div
       role="dialog"
+      data-testid="promo-modal"
       aria-modal="true"
       aria-labelledby="promo-title"
       class="surface max-w-md w-full mx-4 shadow-glow p-8 text-center"
@@ -37,6 +38,7 @@
       <button
         type="button"
         onclick={() => (show = false)}
+        data-testid="promo-modal-close-button"
         class="btn btn-primary text-sm"
       >
         Close

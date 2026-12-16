@@ -59,6 +59,7 @@
 </script>
 
 <fieldset
+  data-testid="{rules?.cardName ?? 'loading'}-card"
   class="surface p-6 {disabled || !rules
     ? 'opacity-50'
     : ''}"
@@ -102,6 +103,7 @@
               <input
                 type="checkbox"
                 id={name}
+                data-testid="{name}-checkbox"
                 {name}
                 checked={!!formData[name]}
                 onchange={(e) => onChange(name, e.currentTarget.checked)}
@@ -134,6 +136,7 @@
             {#if rule.type === 'select'}
               <select
                 id={name}
+                data-testid="{name}-select"
                 {name}
                 {value}
                 onchange={(e) => onChange(name, e.currentTarget.value)}
@@ -153,6 +156,7 @@
               <input
                 type="number"
                 id={name}
+                data-testid="{name}-input"
                 {name}
                 {value}
                 oninput={(e) => onChange(name, e.currentTarget.value)}
@@ -171,6 +175,7 @@
               <input
                 type="text"
                 id={name}
+                data-testid="{name}-input"
                 {name}
                 {value}
                 oninput={(e) => onChange(name, e.currentTarget.value)}
@@ -185,7 +190,7 @@
             {/if}
 
             {#if error}
-              <p id="{name}-error" role="alert" class="mt-1 text-sm text-destructive">
+              <p id="{name}-error" data-testid="{name}-error" role="alert" class="mt-1 text-sm text-destructive">
                 {error}
               </p>
             {/if}

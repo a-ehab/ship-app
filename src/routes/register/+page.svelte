@@ -62,7 +62,7 @@
   <div class="max-w-2xl w-full space-y-8">
     <div>
       <span class="mx-auto block w-14 text-primary"><QacartMark /></span>
-      <h1 class="mt-6 text-center text-3xl font-extrabold text-foreground font-display">
+      <h1 data-testid="register-title" class="mt-6 text-center text-3xl font-extrabold text-foreground font-display">
         {t('auth.registerTitle')}
       </h1>
     </div>
@@ -71,6 +71,7 @@
       {#if errorMessage}
         <div
           role="alert"
+          data-testid="register-error-alert"
           class="bg-destructive/20 border border-destructive text-destructive px-4 py-3 rounded"
         >
           {errorMessage}
@@ -86,6 +87,7 @@
             </label>
             <input
               id="email"
+              data-testid="register-email-input"
               type="email"
               autocomplete="email"
               required
@@ -99,6 +101,7 @@
             </label>
             <input
               id="password"
+              data-testid="register-password-input"
               type="password"
               autocomplete="new-password"
               required
@@ -115,6 +118,7 @@
             </label>
             <input
               id="confirmPassword"
+              data-testid="register-confirm-password-input"
               type="password"
               autocomplete="new-password"
               required
@@ -138,6 +142,7 @@
             </label>
             <input
               id="fullName"
+              data-testid="register-full-name-input"
               type="text"
               autocomplete="name"
               required
@@ -151,6 +156,7 @@
             </label>
             <input
               id="phone"
+              data-testid="register-phone-input"
               type="tel"
               autocomplete="tel"
               required
@@ -164,6 +170,7 @@
             </label>
             <select
               id="country"
+              data-testid="register-country-select"
               required
               bind:value={form.country}
               class="field"
@@ -180,6 +187,7 @@
             </label>
             <input
               id="city"
+              data-testid="register-city-input"
               type="text"
               required
               bind:value={form.city}
@@ -192,6 +200,7 @@
             </label>
             <input
               id="postalCode"
+              data-testid="register-postal-code-input"
               type="text"
               autocomplete="postal-code"
               required
@@ -205,6 +214,7 @@
             </label>
             <input
               id="street"
+              data-testid="register-street-input"
               type="text"
               autocomplete="street-address"
               required
@@ -217,6 +227,7 @@
 
       <button
         type="submit"
+        data-testid="register-submit-button"
         disabled={loading}
         class="btn btn-primary w-full"
       >
@@ -226,7 +237,7 @@
 
     <p class="text-center text-sm text-muted-foreground">
       {t('auth.alreadyHaveAccount')}
-      <a href="/login" class="font-medium text-primary hover:text-primary-hover">
+      <a href="/login" data-testid="register-login-link" class="font-medium text-primary hover:text-primary-hover">
         {t('auth.loginHere')}
       </a>
     </p>

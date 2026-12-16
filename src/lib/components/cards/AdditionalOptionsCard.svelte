@@ -25,6 +25,7 @@
 </script>
 
 <fieldset
+  data-testid="additional-options-card"
   class="surface p-6 {disabled || !rules
     ? 'opacity-50'
     : ''}"
@@ -46,6 +47,7 @@
           <input
             type="checkbox"
             id={name}
+            data-testid="{name}-checkbox"
             checked={!!formData[name]}
             onchange={(e) => onChange(name, e.currentTarget.checked)}
             disabled={isDisabled}
@@ -78,6 +80,7 @@
                 <input
                   type="radio"
                   id="pickup-{option.value}"
+                  data-testid="pickup-{option.value}-radio"
                   name="pickupMethod"
                   value={option.value}
                   checked={formData.pickupMethod === option.value}
