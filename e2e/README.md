@@ -23,6 +23,27 @@ npm run report              # open the last HTML report
 npm run typecheck           # TypeScript check, no tests run
 ```
 
+## CI and Slack report
+`.github/workflows/e2e.yml` runs the suite on **every pull request to `main`**, every push to `main` and on demand (Actions → E2E tests → Run workflow). After the tests, **always** (pass, fail, or setup broke):
+
+1. The full HTML report, with a **video of every test**, is published to the public site
+   [a-ehab.github.io/qa-cart-reports/ship-app-e2e/](https://a-ehab.github.io/qa-cart-reports/ship-app-e2e/) (newest 30 runs), so anyone can open it from Slack without a GitHub login.
+2. A Slack message is posted with:
+   - a **Status** section: two lines in plain English saying what happened, what it means for the PR and what to do next;
+   - the numbers (total, passed, failed, flaky, skipped, duration);
+   - **test records**: every test with its result and time, grouped by area, with the error for failures;
+   - buttons to the full report, the pull request and the GitHub run.
+3. The report, traces and videos are also attached to the GitHub run for 14 days.
+
+| Script | Does |
+|---|---|
+| `scripts/results.mjs` | Reads `reports/results.json` and writes the Status explanation |
+| `scripts/slack-report.mjs` | Builds and sends the Slack message (`DRY_RUN=1` prints it instead) |
+| `scripts/publish-report.mjs` | Copies the report into the Pages site and rebuilds its index |
+
+Repo secrets needed: `SLACK_WEBHOOK_URL` and `REPORTS_DEPLOY_KEY` (write deploy key of `a-ehab/qa-cart-reports`).
+Pull requests from forks get no secrets from GitHub, so they run the tests but cannot publish or post to Slack.
+
 ## Structure
 | Folder | Holds |
 |---|---|
@@ -34,6 +55,7 @@ npm run typecheck           # TypeScript check, no tests run
 | `models/` | TypeScript types (shapes) of users and shipments. No values. |
 | `test-data/` | Factories that build fresh, unique test data (e.g. a new user). |
 | `docs/` | The junior QA guide. |
+| `scripts/` | CI helpers: publish the report, post to Slack. |
 
 ## House rules
 1. **Locators use `data-testid` only** (`getByTestId(...)`). If an element has no test id, add one to the app component under `../src` in the same pull request as the test.

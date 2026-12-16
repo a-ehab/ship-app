@@ -16,10 +16,17 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
 
-  // Locally: a readable list + an HTML report. On CI: also GitHub annotations
-  // (failures shown inline on the pull request) and a JUnit file for tools.
+  // Locally: a readable list + an HTML report.
+  // On CI also: GitHub annotations (failures shown inline on the PR), a JUnit
+  // file, and a JSON file that scripts/slack-report.mjs turns into the Slack post.
   reporter: process.env.CI
-    ? [['list'], ['github'], ['html', { open: 'never' }], ['junit', { outputFile: 'test-results/junit.xml' }]]
+    ? [
+        ['list'],
+        ['github'],
+        ['html', { open: 'never' }],
+        ['junit', { outputFile: 'reports/junit.xml' }],
+        ['json', { outputFile: 'reports/results.json' }],
+      ]
     : [['list'], ['html', { open: 'never' }]],
 
   // Timeout for auto-retrying assertions (expect(locator).toHaveText(...) etc.).
@@ -31,7 +38,9 @@ export default defineConfig({
     testIdAttribute: 'data-testid',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    // On CI every test is recorded, so the published report has a video of
+    // each journey (passed or failed). Locally only failures keep a video.
+    video: process.env.CI ? 'on' : 'retain-on-failure',
   },
 
   // Starts the ShipTest app if it isn't already running on BASE_URL.
