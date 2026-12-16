@@ -14,6 +14,11 @@
 
   let loggingOut = $state(false)
 
+  // Test hook: tells automated tests that Svelte has hydrated and event handlers are attached.
+  $effect(() => {
+    document.documentElement.dataset.hydrated = 'true'
+  })
+
   /**
    * The assistant only appears where there is an editable form: creating a
    * shipment, and the ?edit= / ?repeat= variants of the same route. The detail
@@ -68,8 +73,8 @@
             </span>
           </div>
           <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium text-foreground truncate">{data.user.fullName}</p>
-            <p class="text-xs text-muted-foreground truncate">{data.user.email}</p>
+            <p data-testid="sidebar-user-name" class="text-sm font-medium text-foreground truncate">{data.user.fullName}</p>
+            <p data-testid="sidebar-user-email" class="text-xs text-muted-foreground truncate">{data.user.email}</p>
           </div>
         </div>
       </div>
@@ -93,6 +98,7 @@
         <button
           type="button"
           onclick={logout}
+          data-testid="sidebar-logout-button"
           disabled={loggingOut}
           class="w-full flex items-center gap-3 px-4 py-3 text-muted-foreground hover:bg-ever-surface rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >

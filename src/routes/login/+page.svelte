@@ -51,7 +51,7 @@
   <div class="max-w-md w-full space-y-8">
     <div>
       <span class="mx-auto block w-14 text-primary"><QacartMark /></span>
-      <h1 class="mt-6 text-center text-3xl font-extrabold text-foreground font-display">
+      <h1 data-testid="login-title" class="mt-6 text-center text-3xl font-extrabold text-foreground font-display">
         {t('auth.loginTitle')}
       </h1>
     </div>
@@ -59,6 +59,7 @@
     <form class="mt-8 space-y-6" onsubmit={submit}>
       {#if errorMessage}
         <div
+          data-testid="login-error-alert"
           role="alert"
           class="bg-destructive/20 border border-destructive text-destructive px-4 py-3 rounded"
         >
@@ -73,6 +74,7 @@
           </label>
           <input
             id="email"
+            data-testid="login-email-input"
             name="email"
             type="email"
             autocomplete="email"
@@ -89,6 +91,7 @@
           </label>
           <input
             id="password"
+            data-testid="login-password-input"
             name="password"
             type="password"
             autocomplete="current-password"
@@ -102,6 +105,7 @@
 
       <button
         type="submit"
+        data-testid="login-submit-button"
         disabled={loading}
         class="btn btn-primary w-full"
       >
@@ -111,7 +115,7 @@
 
     <p class="text-center text-sm text-muted-foreground">
       {t('auth.dontHaveAccount')}
-      <a href="/register" class="font-medium text-primary hover:text-primary-hover">
+      <a data-testid="login-register-link" href="/register" class="font-medium text-primary hover:text-primary-hover">
         {t('auth.registerHere')}
       </a>
     </p>

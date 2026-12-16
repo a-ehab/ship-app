@@ -2,9 +2,9 @@
   let { total, draft, finalized }: { total: number; draft: number; finalized: number } = $props()
 
   const stats = $derived([
-    { label: 'Total Shipments', value: total, tone: 'text-foreground' },
-    { label: 'Draft', value: draft, tone: 'text-muted-foreground' },
-    { label: 'Finalized', value: finalized, tone: 'text-premium' },
+    { key: 'total', label: 'Total Shipments', value: total, tone: 'text-foreground' },
+    { key: 'draft', label: 'Draft', value: draft, tone: 'text-muted-foreground' },
+    { key: 'finalized', label: 'Finalized', value: finalized, tone: 'text-premium' },
   ])
 </script>
 
@@ -13,7 +13,7 @@
   {#each stats as stat (stat.label)}
     <div class="surface p-4">
       <dt class="text-sm text-muted-foreground">{stat.label}</dt>
-      <dd class="text-2xl font-bold {stat.tone}">{stat.value}</dd>
+      <dd data-testid="stats-{stat.key}-value" class="text-2xl font-bold {stat.tone}">{stat.value}</dd>
     </div>
   {/each}
 </dl>

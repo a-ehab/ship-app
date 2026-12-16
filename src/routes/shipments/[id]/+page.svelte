@@ -65,13 +65,13 @@
 </svelte:head>
 
 <div class="mb-8">
-  <a href="/shipments" class="text-primary hover:text-primary-hover text-sm mb-4 inline-block">
+  <a href="/shipments" data-testid="details-back-link" class="text-primary hover:text-primary-hover text-sm mb-4 inline-block">
     ← Back to Shipments
   </a>
 
   <div class="flex items-center justify-between">
     <div>
-      <h1 class="text-3xl font-bold text-foreground">
+      <h1 data-testid="details-title" class="text-3xl font-bold text-foreground">
         {isDraft ? `Draft Shipment #${shipment.id}` : shipment.trackingNumber}
       </h1>
       <p class="mt-2 text-muted-foreground">
@@ -81,11 +81,12 @@
 
     <div class="flex items-center gap-4">
       {#if isDraft}
-        <span class="chip">
+        <span data-testid="details-status" class="chip">
           Draft
         </span>
         <a
           href="/?edit={shipment.id}"
+          data-testid="details-edit-link"
           class="btn text-sm"
         >
           Edit
@@ -93,6 +94,7 @@
         <button
           type="button"
           onclick={finalize}
+          data-testid="details-finalize-button"
           disabled={working}
           class="btn btn-primary text-sm"
         >
@@ -100,12 +102,14 @@
         </button>
       {:else}
         <span
+          data-testid="details-status"
           class="chip border-premium text-premium"
         >
           Finalized
         </span>
         <a
           href="/?repeat={shipment.id}"
+          data-testid="details-repeat-link"
           class="btn text-sm"
         >
           Repeat
@@ -114,6 +118,7 @@
       <button
         type="button"
         onclick={remove}
+        data-testid="details-delete-button"
         disabled={working}
         class="btn btn-danger text-sm"
       >
@@ -126,6 +131,7 @@
 {#if errorMessage}
   <div
     role="alert"
+    data-testid="details-error-alert"
     class="mb-6 bg-destructive/20 border border-destructive text-destructive px-4 py-3 rounded"
   >
     {errorMessage}
@@ -143,15 +149,15 @@
     <dl class="space-y-3">
       <div>
         <dt class="text-sm text-muted-foreground">Name</dt>
-        <dd class="font-medium text-foreground">{shipment.from.name}</dd>
+        <dd data-testid="details-sender-name" class="font-medium text-foreground">{shipment.from.name}</dd>
       </div>
       <div>
         <dt class="text-sm text-muted-foreground">Phone</dt>
-        <dd class="font-medium text-foreground">{shipment.from.phone}</dd>
+        <dd data-testid="details-sender-phone" class="font-medium text-foreground">{shipment.from.phone}</dd>
       </div>
       <div>
         <dt class="text-sm text-muted-foreground">Address</dt>
-        <dd class="font-medium text-foreground">
+        <dd data-testid="details-sender-address" class="font-medium text-foreground">
           {shipment.from.street}, {shipment.from.city}, {shipment.from.country}
           {shipment.from.postalCode}
         </dd>
@@ -169,15 +175,15 @@
     <dl class="space-y-3">
       <div>
         <dt class="text-sm text-muted-foreground">Name</dt>
-        <dd class="font-medium text-foreground">{shipment.to.name}</dd>
+        <dd data-testid="details-receiver-name" class="font-medium text-foreground">{shipment.to.name}</dd>
       </div>
       <div>
         <dt class="text-sm text-muted-foreground">Phone</dt>
-        <dd class="font-medium text-foreground">{shipment.to.phone}</dd>
+        <dd data-testid="details-receiver-phone" class="font-medium text-foreground">{shipment.to.phone}</dd>
       </div>
       <div>
         <dt class="text-sm text-muted-foreground">Address</dt>
-        <dd class="font-medium text-foreground">
+        <dd data-testid="details-receiver-address" class="font-medium text-foreground">
           {shipment.to.street}, {shipment.to.city}, {shipment.to.country}
           {shipment.to.postalCode}
         </dd>
@@ -193,24 +199,24 @@
     <dl class="space-y-3">
       <div>
         <dt class="text-sm text-muted-foreground">Shipment Type</dt>
-        <dd class="font-medium text-foreground">
+        <dd data-testid="details-shipment-type" class="font-medium text-foreground">
           {t(`shipmentTypes.${shipment.service.shipmentType}`)}
         </dd>
       </div>
       <div>
         <dt class="text-sm text-muted-foreground">Weight</dt>
-        <dd class="font-medium text-foreground">{shipment.package.weight} kg</dd>
+        <dd data-testid="details-weight" class="font-medium text-foreground">{shipment.package.weight} kg</dd>
       </div>
       <div>
         <dt class="text-sm text-muted-foreground">Dimensions (L × W × H)</dt>
-        <dd class="font-medium text-foreground">
+        <dd data-testid="details-dimensions" class="font-medium text-foreground">
           {shipment.package.length} × {shipment.package.width} × {shipment.package.height} cm
         </dd>
       </div>
       {#if shipment.package.description}
         <div>
           <dt class="text-sm text-muted-foreground">Item Description</dt>
-          <dd class="font-medium text-foreground">{shipment.package.description}</dd>
+          <dd data-testid="details-item-description" class="font-medium text-foreground">{shipment.package.description}</dd>
         </div>
       {/if}
     </dl>
@@ -226,17 +232,17 @@
     <dl class="space-y-3">
       <div>
         <dt class="text-sm text-muted-foreground">Service Type</dt>
-        <dd class="font-medium text-foreground">{shipment.service.type}</dd>
+        <dd data-testid="details-service-type" class="font-medium text-foreground">{shipment.service.type}</dd>
       </div>
       <div>
         <dt class="text-sm text-muted-foreground">Pickup Method</dt>
-        <dd class="font-medium text-foreground">
+        <dd data-testid="details-pickup-method" class="font-medium text-foreground">
           {shipment.service.pickupMethod === 'home' ? 'Home Pickup' : 'Drop Off at Postal Office'}
         </dd>
       </div>
       <div>
         <dt class="text-sm text-muted-foreground">Additional Options</dt>
-        <dd class="font-medium text-foreground">
+        <dd data-testid="details-additional-options" class="font-medium text-foreground">
           {#if options.length === 0}
             <span class="text-muted-foreground">No additional options selected</span>
           {:else}
@@ -260,7 +266,7 @@
   <dl class="space-y-2">
     <div class="flex justify-between">
       <dt class="text-muted-foreground">Base Shipping Cost</dt>
-      <dd class="text-foreground">${shipment.rate.base.toFixed(2)}</dd>
+      <dd data-testid="details-base-cost" class="text-foreground">${shipment.rate.base.toFixed(2)}</dd>
     </div>
     {#each costLines as line (line.label)}
       <div class="flex justify-between">
@@ -270,7 +276,7 @@
     {/each}
     <div class="flex justify-between pt-3 border-t border-border">
       <dt class="text-lg font-semibold text-foreground">Total Cost</dt>
-      <dd class="text-lg font-bold text-primary">${shipment.rate.total.toFixed(2)}</dd>
+      <dd data-testid="details-total-cost" class="text-lg font-bold text-primary">${shipment.rate.total.toFixed(2)}</dd>
     </div>
   </dl>
 </section>

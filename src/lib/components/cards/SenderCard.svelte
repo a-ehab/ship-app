@@ -19,7 +19,7 @@
       <h2 id="sender-heading" class="text-sm font-medium text-muted-foreground">
         {t('form.senderInformation')}
       </h2>
-      <p class="text-foreground font-semibold">
+      <p data-testid="sender-summary" class="text-foreground font-semibold">
         {formData.senderName || ''} - {formData.senderCountry || ''}
       </p>
     </div>
